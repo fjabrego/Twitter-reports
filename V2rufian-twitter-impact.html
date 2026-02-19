@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impacto en Twitter — Acto Rufián × Delgado · 18 feb 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #181818;
+    --red: #e63946;
+    --amber: #f4a261;
+    --green: #2a9d8f;
+    --blue: #457b9d;
+    --text: #f1f1f1;
+    --muted: #888;
+    --border: #222;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 80px 40px 60px;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(230,57,70,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--red);
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 96px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span { color: var(--red); }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 400;
+    max-width: 600px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .meta-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: var(--text);
+  }
+
+  .meta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* VERDICT BANNER */
+  .verdict {
+    margin: 40px 40px;
+    padding: 28px 32px;
+    border: 1px solid rgba(230,57,70,0.3);
+    border-left: 4px solid var(--red);
+    background: rgba(230,57,70,0.05);
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    border-radius: 2px;
+  }
+
+  .verdict-icon {
+    font-size: 36px;
+    flex-shrink: 0;
+    margin-top: -4px;
+  }
+
+  .verdict-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+
+  .verdict-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #ccc;
+  }
+
+  /* MAIN GRID */
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .main { grid-template-columns: 1fr; }
+  }
+
+  .section {
+    background: var(--bg);
+    padding: 40px;
+  }
+
+  .section-full {
+    background: var(--bg);
+    padding: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    flex-shrink: 0;
+  }
+
+  /* METRICS GRID */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 20px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .metric-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--red);
+  }
+
+  .metric-card.green::after { background: var(--green); }
+  .metric-card.amber::after { background: var(--amber); }
+  .metric-card.blue::after { background: var(--blue); }
+
+  .metric-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .metric-card.green .metric-num { color: var(--green); }
+  .metric-card.amber .metric-num { color: var(--amber); }
+  .metric-card.blue .metric-num { color: var(--blue); }
+
+  .metric-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* TOPICS */
+  .topic-list { display: flex; flex-direction: column; gap: 14px; }
+
+  .topic-item { }
+
+  .topic-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+
+  .topic-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .topic-stats {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .topic-bar {
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .topic-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--red);
+    transition: width 1s ease;
+  }
+
+  .topic-fill.green { background: var(--green); }
+  .topic-fill.amber { background: var(--amber); }
+  .topic-fill.blue { background: var(--blue); }
+
+  /* TWEETS */
+  .tweet-list { display: flex; flex-direction: column; gap: 16px; }
+
+  .tweet-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 18px 20px;
+    position: relative;
+  }
+
+  .tweet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .tweet-author {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--red);
+    font-weight: 500;
+  }
+
+  .tweet-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 1px;
+    border: 1px solid;
+  }
+
+  .badge-media { color: var(--blue); border-color: var(--blue); background: rgba(69,123,157,0.1); }
+  .badge-contra { color: var(--red); border-color: var(--red); background: rgba(230,57,70,0.1); }
+  .badge-favor { color: var(--green); border-color: var(--green); background: rgba(42,157,143,0.1); }
+  .badge-viral { color: var(--amber); border-color: var(--amber); background: rgba(244,162,97,0.1); }
+
+  .tweet-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #ccc;
+    margin-bottom: 12px;
+  }
+
+  .tweet-metrics {
+    display: flex;
+    gap: 16px;
+  }
+
+  .tweet-metric {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .tweet-metric svg { opacity: 0.7; }
+
+  /* SENTIMENT */
+  .sentiment-bar {
+    display: flex;
+    height: 40px;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    gap: 2px;
+  }
+
+  .sent-neg { background: var(--red); flex: 46.5; display: flex; align-items: center; justify-content: center; }
+  .sent-neu { background: #333; flex: 50.1; display: flex; align-items: center; justify-content: center; }
+  .sent-pos { background: var(--green); flex: 3.4; display: flex; align-items: center; justify-content: center; }
+
+  .sent-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .sentiment-legend {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* KEY MOMENTS */
+  .moments { display: flex; flex-direction: column; gap: 0; }
+
+  .moment {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .moment:last-child { border-bottom: none; }
+
+  .moment-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--red);
+    opacity: 0.4;
+    flex-shrink: 0;
+    width: 32px;
+    line-height: 1;
+  }
+
+  .moment-content { }
+
+  .moment-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .moment-desc {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .moment-tag {
+    display: inline-block;
+    margin-top: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 1px;
+    border: 1px solid var(--amber);
+    color: var(--amber);
+    background: rgba(244,162,97,0.08);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .powered {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #333;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero, .verdict, .section, .section-full {
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .verdict { animation-delay: 0.1s; }
+  .main .section:nth-child(2) { animation-delay: 0.15s; }
+  .section-full { animation-delay: 0.2s; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">
+    Informe de Impacto en Twitter &nbsp;·&nbsp; 18 de febrero de 2026
+  </div>
+  <h1>ACTO RUFIÁN<br><span>& DELGADO</span></h1>
+  <p class="hero-sub">
+    Análisis de 11.601 tweets originales sobre el acto "Unidad de la Izquierda" celebrado en la Sala Galileo Galilei, Madrid. Datos: 24 horas del 18-feb-2026.
+  </p>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <span class="meta-val">11.601</span>
+      <span class="meta-label">Tweets analizados</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-val">15,5M</span>
+      <span class="meta-label">Impresiones totales</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-val">62.592</span>
+      <span class="meta-label">Retweets</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-val">280.484</span>
+      <span class="meta-label">Likes</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-val">23.713</span>
+      <span class="meta-label">Replies</span>
+    </div>
+  </div>
+</div>
+
+<!-- VERDICT BANNER -->
+<div class="verdict">
+  <div class="verdict-icon">⚡</div>
+  <div>
+    <div class="verdict-title">VEREDICTO: ÉXITO DE RUIDO, CONTROVERSIA COMO MOTOR</div>
+    <div class="verdict-text">
+      El acto generó un volumen excepcional de conversación —15,5 millones de impresiones en un solo día— para un evento político sin respaldo de partidos al completo. Sin embargo, el debate en Twitter estuvo completamente dominado por la <strong>polémica del burka</strong>: Rufián lo llamó "salvajada" pocas horas después de que ERC votara en contra de prohibirlo en el Congreso. Esta contradicción secuestró la agenda y concentró la mayoría del engagement negativo. El mensaje de unidad de la izquierda llegó, pero la narrativa viral fue la de la incoherencia.
+    </div>
+  </div>
+</div>
+
+<!-- MAIN GRID -->
+<div class="main">
+
+  <!-- COL 1: MÉTRICAS + SENTIMIENTO -->
+  <div class="section">
+    <div class="section-label"><span class="dot"></span>Métricas de Impacto</div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-num" style="color:var(--red)">15,5M</div>
+        <div class="metric-name">Impresiones</div>
+      </div>
+      <div class="metric-card green">
+        <div class="metric-num">62.592</div>
+        <div class="metric-name">Retweets</div>
+      </div>
+      <div class="metric-card amber">
+        <div class="metric-num">280K</div>
+        <div class="metric-name">Likes</div>
+      </div>
+      <div class="metric-card blue">
+        <div class="metric-num">11.601</div>
+        <div class="metric-name">Tweets originales</div>
+      </div>
+    </div>
+
+    <br><br>
+
+    <div class="section-label"><span class="dot"></span>Tono general de la conversación</div>
+    <div class="sentiment-bar">
+      <div class="sent-neg"><span class="sent-label">46,5%</span></div>
+      <div class="sent-neu"><span class="sent-label">50,1%</span></div>
+      <div class="sent-pos"><span class="sent-label">3,4%</span></div>
+    </div>
+    <div class="sentiment-legend">
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--red)"></div>
+        Crítico / Negativo (5.399 tweets)
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#333"></div>
+        Neutral / Informativo (5.816 tweets)
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--green)"></div>
+        Favorable / Positivo (386 tweets)
+      </div>
+    </div>
+    <br>
+    <p style="font-size:14px;color:var(--muted);line-height:1.6;">
+      La conversación fue mayoritariamente crítica o informativa. El tono positivo fue mínimo (3,4%) y concentrado en cuentas afines a Sumar y simpatizantes de izquierda. La crítica vino tanto desde la derecha como desde la izquierda (especialmente por la contradicción del burka y por considerarlo oportunismo electoral).
+    </p>
+  </div>
+
+  <!-- COL 2: TEMAS -->
+  <div class="section">
+    <div class="section-label"><span class="dot"></span>Temas más debatidos por impresiones</div>
+    <div class="topic-list">
+      <div class="topic-item">
+        <div class="topic-header">
+          <span class="topic-name">🔥 Unidad de la Izquierda</span>
+          <span class="topic-stats">2.483 tweets · 7,97M imp.</span>
+        </div>
+        <div class="topic-bar"><div class="topic-fill" style="width:100%"></div></div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-header">
+          <span class="topic-name">🌀 Podemos / Pablo Iglesias</span>
+          <span class="topic-stats">1.537 tweets · 5,01M imp.</span>
+        </div>
+        <div class="topic-bar"><div class="topic-fill amber" style="width:62.9%"></div></div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-header">
+          <span class="topic-name">🧕 Polémica del Burka</span>
+          <span class="topic-stats">553 tweets · 4,02M imp.</span>
+        </div>
+        <div class="topic-bar"><div class="topic-fill" style="width:50.5%;background:var(--red)"></div></div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-header">
+          <span class="topic-name">🗳️ Vox / Extrema Derecha</span>
+          <span class="topic-stats">1.243 tweets · 2,44M imp.</span>
+        </div>
+        <div class="topic-bar"><div class="topic-fill green" style="width:30.7%"></div></div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-header">
+          <span class="topic-name">🏴 ERC / Independentismo</span>
+          <span class="topic-stats">1.865 tweets · 1,11M imp.</span>
+        </div>
+        <div class="topic-bar"><div class="topic-fill blue" style="width:13.9%"></div></div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-header">
+          <span class="topic-name">🗺️ Estrategia "Provincia a Provincia"</span>
+          <span class="topic-stats">301 tweets · 1,16M imp.</span>
+        </div>
+        <div class="topic-bar"><div class="topic-fill" style="width:14.5%;background:#6a4c93"></div></div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-header">
+          <span class="topic-name">🎮 El Xokas / Jóvenes / TikTok</span>
+          <span class="topic-stats">36 tweets · 992K imp.</span>
+        </div>
+        <div class="topic-bar"><div class="topic-fill amber" style="width:12.4%"></div></div>
+      </div>
+    </div>
+    <br>
+    <p style="font-size:14px;color:var(--muted);line-height:1.6;">
+      La unidad de la izquierda fue el tema con más tweets. Pero en términos de impresiones por tweet, la polémica del burka fue el gran motor viral: solo 553 tweets generaron 4 millones de impresiones (ratio de 7.274 imp/tweet vs. 3.210 del tema principal).
+    </p>
+  </div>
+
+</div>
+
+<!-- TWEETS DESTACADOS -->
+<div class="section-full">
+  <div class="section-label"><span class="dot"></span>Tweets más virales del evento</div>
+  <div class="tweet-list">
+
+    <div class="tweet-card">
+      <div class="tweet-header">
+        <span class="tweet-author">@eldiarioes</span>
+        <span class="tweet-badge badge-media">Medio</span>
+      </div>
+      <div class="tweet-text">🔴 Rufián: "El burka es una salvajada. Si somos izquierda laica de verdad no podemos permitir que se invisibilice a las mujeres de esta manera."</div>
+      <div class="tweet-metrics">
+        <span class="tweet-metric">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          1,88M imp.
+        </span>
+        <span class="tweet-metric">🔁 982</span>
+        <span class="tweet-metric">❤️ 8.566</span>
+      </div>
+    </div>
+
+    <div class="tweet-card">
+      <div class="tweet-header">
+        <span class="tweet-author">@wallstwolverine</span>
+        <span class="tweet-badge badge-viral">Viral</span>
+      </div>
+      <div class="tweet-text">Rufián: "El burka es una salvajada. Si somos izquierda laica de verdad no podemos permitir que se invisibilice a las mujeres de esta manera." [clip del acto]</div>
+      <div class="tweet-metrics">
+        <span class="tweet-metric">👁 972K imp.</span>
+        <span class="tweet-metric">🔁 783</span>
+        <span class="tweet-metric">❤️ 9.656</span>
+      </div>
+    </div>
+
+    <div class="tweet-card">
+      <div class="tweet-header">
+        <span class="tweet-author">@capTercio</span>
+        <span class="tweet-badge badge-contra">Crítico</span>
+      </div>
+      <div class="tweet-text">Gabriel Rufián: "El burka es una salvajada. Si somos izquierda laica de verdad no podemos permitir que se invisibilice a las mujeres de esta manera." [El tuit más retuiteado del evento, amplificado desde la derecha]</div>
+      <div class="tweet-metrics">
+        <span class="tweet-metric">👁 82K imp.</span>
+        <span class="tweet-metric">🔁 2.167 ⭐ MÁXIMO</span>
+        <span class="tweet-metric">❤️ 6.238</span>
+      </div>
+    </div>
+
+    <div class="tweet-card">
+      <div class="tweet-header">
+        <span class="tweet-author">@RubenSanchezTW</span>
+        <span class="tweet-badge badge-contra">Crítico</span>
+      </div>
+      <div class="tweet-text">Gabriel Rufián: "Yo he tenido a @bertrandmyd siguiéndome 20 minutos por Madrid hablándome de mis hijos y dándome con el codo en las costillas para ver mis reacciones." — Rufián denunciando acoso de la prensa afín al PP</div>
+      <div class="tweet-metrics">
+        <span class="tweet-metric">👁 141K imp.</span>
+        <span class="tweet-metric">🔁 1.892</span>
+        <span class="tweet-metric">❤️ 7.649</span>
+      </div>
+    </div>
+
+    <div class="tweet-card">
+      <div class="tweet-header">
+        <span class="tweet-author">@LaEtxebarria</span>
+        <span class="tweet-badge badge-contra">Izqda. crítica</span>
+      </div>
+      <div class="tweet-text">Rufián ayer vota en contra de la propuesta de prohibir el burka. Y hoy viene a decir que el burka debería estar prohibido. Nivel de coherencia típico de la familia.</div>
+      <div class="tweet-metrics">
+        <span class="tweet-metric">👁 36K imp.</span>
+        <span class="tweet-metric">🔁 1.452</span>
+        <span class="tweet-metric">❤️ 4.886</span>
+      </div>
+    </div>
+
+    <div class="tweet-card">
+      <div class="tweet-header">
+        <span class="tweet-author">@GuajeSalvaje</span>
+        <span class="tweet-badge badge-contra">Crítico</span>
+      </div>
+      <div class="tweet-text">Gabriel Rufián: "Está de moda ser facha. La gente escucha más a El Xokas antes que sepan quién es Mariano Barbacid que gracias a lo público podrá curar el cáncer."</div>
+      <div class="tweet-metrics">
+        <span class="tweet-metric">👁 297K imp.</span>
+        <span class="tweet-metric">🔁 1.037</span>
+        <span class="tweet-metric">❤️ 7.149</span>
+      </div>
+    </div>
+
+    <div class="tweet-card">
+      <div class="tweet-header">
+        <span class="tweet-author">@RubenSanchezTW</span>
+        <span class="tweet-badge badge-favor">Favorable</span>
+      </div>
+      <div class="tweet-text">"Pablo Iglesias para mí es el mejor de nuestra generación. Irene Montero es una fuerza de la naturaleza. Ione Belarra es maravillosa. Quien crea que esta gente sobra se equivoca." — Rufián tendiendo la mano a Podemos</div>
+      <div class="tweet-metrics">
+        <span class="tweet-metric">👁 149K imp.</span>
+        <span class="tweet-metric">🔁 881</span>
+        <span class="tweet-metric">❤️ 4.231</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MOMENTOS CLAVE -->
+<div class="section-full" style="border-top:1px solid var(--border)">
+  <div class="section-label"><span class="dot"></span>Momentos clave que marcaron el debate</div>
+  <div class="moments">
+    <div class="moment">
+      <div class="moment-num">01</div>
+      <div class="moment-content">
+        <div class="moment-title">La polémica del burka lo eclipsa todo</div>
+        <div class="moment-desc">La frase de Rufián calificando el burka de "salvajada" fue el clip más compartido del evento. Lo paradójico: ERC había votado en el Congreso <em>el día anterior</em> en contra de prohibirlo. La contradicción fue inmediatamente viralizada desde la derecha (con @capTercio acumulando 2.167 RTs) y también desde voces de izquierda como @LaEtxebarria (1.452 RTs). Esta narrativa secuestró completamente la agenda.</div>
+        <span class="moment-tag">🔥 Momento más viral</span>
+      </div>
+    </div>
+    <div class="moment">
+      <div class="moment-num">02</div>
+      <div class="moment-content">
+        <div class="moment-title">"Ganar provincia a provincia a Vox"</div>
+        <div class="moment-desc">La propuesta estratégica de coordinación electoral sin renunciar a siglas fue el argumento central del evento y el más debatido en tono político serio. Generó 301 tweets y 1,16M de impresiones. Fue bien recibido por perfiles de izquierda pero cuestionado por partidos independentistas y por Podemos (ausentes del acto).</div>
+        <span class="moment-tag">📣 Idea principal</span>
+      </div>
+    </div>
+    <div class="moment">
+      <div class="moment-num">03</div>
+      <div class="moment-content">
+        <div class="moment-title">Rufián elogia a Iglesias y Montero</div>
+        <div class="moment-desc">El guiño explícito a Podemos ("el mejor de mi generación") sorprendió al público y generó intenso debate: ¿estrategia de suma o nostalgia? El tweet de @RubenSanchezTW recogiéndolo alcanzó 881 RTs y 4.231 likes. En redes generó reacciones encontradas: algunos lo leyeron como un gesto generoso, otros como un movimiento calculado.</div>
+        <span class="moment-tag">🤝 Momento conciliador</span>
+      </div>
+    </div>
+    <div class="moment">
+      <div class="moment-num">04</div>
+      <div class="moment-content">
+        <div class="moment-title">El acto como fenómeno mediático (no solo político)</div>
+        <div class="moment-desc">Las principales cuentas amplificadoras no fueron partidos sino medios (@eldiarioes con 3,4M de impresiones totales, @rtvenoticias 1,2M, @el_pais 682K) y cuentas virales como @wallstwolverine (972K). Esto indica que el acto trascendió la burbuja política izquierdista y alcanzó audiencias más amplias, aunque muchas con tono escéptico o crítico.</div>
+        <span class="moment-tag">📺 Amplificación mediática</span>
+      </div>
+    </div>
+    <div class="moment">
+      <div class="moment-num">05</div>
+      <div class="moment-content">
+        <div class="moment-title">El Xokas y la batalla cultural</div>
+        <div class="moment-desc">La referencia de Rufián a El Xokas como ejemplo del avance de la derecha cultural entre los jóvenes generó un debate paralelo de alto impacto: solo 36 tweets sobre el tema acumularon casi 1 millón de impresiones (ratio de 27.557 imp/tweet). Fue la afirmación con mayor rendimiento relativo del evento.</div>
+        <span class="moment-tag">🎮 Sorpresa viral</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRINCIPALES VOCES -->
+<div class="section-full" style="border-top:1px solid var(--border)">
+  <div class="section-label"><span class="dot"></span>Principales amplificadores por impresiones acumuladas</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;">
+    
+    <div style="background:var(--surface);border:1px solid var(--border);padding:16px;border-radius:2px;">
+      <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--red);margin-bottom:6px;">@eldiarioes</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--text);">3,43M</div>
+      <div style="font-size:11px;color:var(--muted);">42 tweets · Medio</div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);padding:16px;border-radius:2px;">
+      <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--red);margin-bottom:6px;">@wallstwolverine</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--text);">1,49M</div>
+      <div style="font-size:11px;color:var(--muted);">Cuenta viral política</div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);padding:16px;border-radius:2px;">
+      <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--red);margin-bottom:6px;">@rtvenoticias</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--text);">1,24M</div>
+      <div style="font-size:11px;color:var(--muted);">Medio público</div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);padding:16px;border-radius:2px;">
+      <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--red);margin-bottom:6px;">@el_pais</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--text);">683K</div>
+      <div style="font-size:11px;color:var(--muted);">Medio de referencia</div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);padding:16px;border-radius:2px;">
+      <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--green);margin-bottom:6px;">@dirtysanchista</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--text);">414K</div>
+      <div style="font-size:11px;color:var(--muted);">3 tweets favorables</div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);padding:16px;border-radius:2px;">
+      <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--red);margin-bottom:6px;">@AntonioMaestre</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--text);">320K</div>
+      <div style="font-size:11px;color:var(--muted);">Periodista · Análisis</div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);padding:16px;border-radius:2px;">
+      <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--red);margin-bottom:6px;">@GuajeSalvaje</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--text);">297K</div>
+      <div style="font-size:11px;color:var(--muted);">Favorable · viral</div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);padding:16px;border-radius:2px;">
+      <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--amber);margin-bottom:6px;">@RubenSanchezTW</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--text);">290K</div>
+      <div style="font-size:11px;color:var(--muted);">Mixto · 2 tweets top</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CONCLUSIONES -->
+<div class="section-full" style="border-top:1px solid var(--border);background:var(--surface)">
+  <div class="section-label"><span class="dot"></span>Conclusiones del análisis</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+    <div>
+      <h3 style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--green);">✅ Lo que funcionó</h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+        <li style="font-size:15px;color:#ccc;line-height:1.6;padding-left:16px;border-left:2px solid var(--green);">Volumen de conversación excepcional para un acto sin estructura de partido (15,5M imp.)</li>
+        <li style="font-size:15px;color:#ccc;line-height:1.6;padding-left:16px;border-left:2px solid var(--green);">Amplificación masiva por medios de referencia (El País, RTVE, El Diario)</li>
+        <li style="font-size:15px;color:#ccc;line-height:1.6;padding-left:16px;border-left:2px solid var(--green);">La propuesta "provincia a provincia" fue debatida en términos políticos serios</li>
+        <li style="font-size:15px;color:#ccc;line-height:1.6;padding-left:16px;border-left:2px solid var(--green);">El guiño a Podemos abrió una narrativa de reconciliación de la izquierda</li>
+        <li style="font-size:15px;color:#ccc;line-height:1.6;padding-left:16px;border-left:2px solid var(--green);">El frame cultural (El Xokas, TikTok, jóvenes) generó un debate nuevo y relevante</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--red);">❌ Lo que no funcionó</h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+        <li style="font-size:15px;color:#ccc;line-height:1.6;padding-left:16px;border-left:2px solid var(--red);">La contradicción burka/voto en el Congreso dominó el debate y erosionó la credibilidad</li>
+        <li style="font-size:15px;color:#ccc;line-height:1.6;padding-left:16px;border-left:2px solid var(--red);">El tono en Twitter fue mayoritariamente negativo o crítico (46,5% tweets críticos)</li>
+        <li style="font-size:15px;color:#ccc;line-height:1.6;padding-left:16px;border-left:2px solid var(--red);">Los principales amplificadores virales fueron cuentas de derecha (@capTercio con 2.167 RTs)</li>
+        <li style="font-size:15px;color:#ccc;line-height:1.6;padding-left:16px;border-left:2px solid var(--red);">Ausencia de Podemos, Yolanda Díaz y las direcciones de los partidos restó legitimidad</li>
+        <li style="font-size:15px;color:#ccc;line-height:1.6;padding-left:16px;border-left:2px solid var(--red);">El mensaje de unidad quedó enterrado bajo la polémica y no logró retención narrativa propia</li>
+      </ul>
+    </div>
+  </div>
+  <br>
+  <div style="padding:20px;border:1px solid var(--amber);background:rgba(244,162,97,0.06);border-radius:2px;margin-top:8px;">
+    <p style="font-size:15px;color:#ccc;line-height:1.7;">
+      <strong style="color:var(--amber);">Balance final:</strong> El acto fue un éxito en términos de notoriedad e impacto mediático, superando las expectativas de un evento no respaldado por estructuras de partido. Generó más de 15 millones de impresiones y se convirtió en el tema político del día. Sin embargo, Twitter no fue un territorio favorable para Rufián: la conversación viral fue articulada principalmente desde posiciones críticas, y la contradicción del burka —que la derecha supo explotar con rapidez— contaminó el mensaje de fondo. <strong style="color:var(--amber);">Éxito de agenda, fracaso de relato.</strong>
+    </p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-text">TWEET BINDER ANALYTICS · 18 FEB 2026 · ACTO GALILEO GALILEI · MADRID</div>
+  <div class="powered">11.601 tweets analizados · Query: #Rufian OR #gabrielrufian · excl. RTs</div>
+</footer>
+
+</body>
+</html>
